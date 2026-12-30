@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWIFT DRIVE | Auto Parts - Tlemcen</title>
+  <meta name="description" content="SWIFT DRIVE Auto Parts a Tlemcen : huiles, filtres, batteries et équipements automobiles.">
+  <link rel="icon" href="assets/swift-drive-logo.jpeg">
+  <style>
+    :root {
+      --bg:#0d0d0d; --card:#171717; --red:#e10600; --red2:#ff241f;
+      --white:#fff; --muted:#b8b8b8; --wine:#2a0a0f;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Poppins,Cairo,sans-serif;background:var(--bg);color:var(--white);line-height:1.6;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1100px,calc(100% - 40px));margin:auto}
+    .header{position:fixed;z-index:50;top:0;width:100%;height:72px;background:rgba(13,13,13,.94);border-bottom:1px solid rgba(225,6,0,.22);backdrop-filter:blur(12px)}
+    .header-inner{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:.65rem}
+    .logo-mark{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid rgba(225,6,0,.65);box-shadow:0 0 20px rgba(225,6,0,.25)}
+    .brand-name{font-family:Orbitron,sans-serif;font-size:1.05rem;font-style:italic;line-height:1}
+    .brand-name span:last-child{color:var(--red)}
+    .brand-tag{display:block;margin-top:5px;font-size:.48rem;color:var(--muted);letter-spacing:1.5px}
+    nav{display:flex;align-items:center;gap:1.5rem}
+    .nav-links{display:flex;gap:1.4rem;list-style:none}
+    .nav-links a{font-size:.82rem;text-transform:uppercase;color:var(--muted);font-weight:600}
+    .nav-links a:hover{color:#fff}
+    .lang{display:flex;gap:.2rem}
+    .lang button{border:1px solid transparent;background:none;color:var(--muted);font-weight:700;padding:.28rem .45rem;border-radius:4px;cursor:pointer}
+    .lang button.active{color:#fff;border-color:var(--red)}
+    .call{border-radius:50px;background:var(--red);padding:.55rem 1rem;font-size:.82rem;font-weight:700}
+    .menu{display:none;border:0;background:none;width:28px;cursor:pointer}
+    .menu span{display:block;height:2px;margin:5px;background:#fff}
+
+    .hero{min-height:100vh;padding:130px 0 70px;display:flex;align-items:center;background:linear-gradient(135deg,#0d0d0d 20%,#29090d 65%,#0d0d0d);position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:520px;height:520px;border:90px solid rgba(225,6,0,.07);border-radius:50%;right:-180px;top:80px}
+    .hero-content{position:relative;max-width:660px}
+    .hero-mark{width:190px;height:190px;margin-bottom:1.4rem;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.35);box-shadow:0 0 35px rgba(225,6,0,.32)}
+    .badge{display:inline-block;padding:.38rem .85rem;border:1px solid rgba(225,6,0,.45);background:rgba(225,6,0,.12);border-radius:50px;color:#ff625d;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.2rem}
+    h1{font-family:Orbitron,sans-serif;font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;text-transform:uppercase}
+    h1 span{color:var(--red)}
+    .hero p{max-width:560px;margin:1.2rem 0 1.7rem;color:var(--muted);font-size:clamp(.95rem,2vw,1.12rem)}
+    .actions{display:flex;gap:.85rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;padding:.82rem 1.45rem;font-weight:700}
+    .btn-primary{background:var(--red)}
+    .btn-primary:hover{background:var(--red2);transform:translateY(-2px)}
+    .btn-outline{border:2px solid rgba(255,255,255,.25)}
+    .btn-outline:hover{border-color:var(--red);color:#ff625d}
+
+    section{scroll-margin-top:72px}
+    .section{padding:75px 0}
+    .section-head{text-align:center;margin-bottom:2.2rem}
+    .kicker{color:var(--red);font-size:.75rem;text-transform:uppercase;letter-spacing:3px;margin-bottom:.35rem}
+    h2{font-family:Orbitron,sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,4vw,2.2rem)}
+    .products{background:#0d0d0d}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:1.5rem 1.1rem;text-align:center;transition:.25s}
+    .card:hover{transform:translateY(-5px);border-color:rgba(225,6,0,.5)}
+    .icon{width:62px;height:62px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;background:rgba(225,6,0,.1);font-size:1.8rem}
+    .card h3{font-family:Orbitron,sans-serif;font-size:.82rem;text-transform:uppercase;margin-bottom:.45rem}
+    .card p{font-size:.8rem;color:var(--muted)}
+
+    .contact{background:linear-gradient(180deg,#0d0d0d,#2a0a0f)}
+    .contact-grid{max-width:640px;margin:auto;display:grid;gap:1rem}
+    .contact-item{display:flex;align-items:flex-start;gap:.9rem;padding:.7rem}
+    .contact-icon{width:44px;height:44px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(225,6,0,.16);color:#ff625d}
+    .contact-item h4{font-size:.75rem;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem}
+    .contact-item a,.contact-item p{font-weight:600}
+    .hours{margin:.4rem .7rem 0;border:1px solid rgba(225,6,0,.18);background:var(--card);border-radius:9px;padding:1rem}
+    .hours h4{font-size:.75rem;color:var(--muted);text-transform:uppercase}
+    .hours-list{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;margin-top:.65rem}
+    .hours-list span:nth-child(even){text-align:end;font-variant-numeric:tabular-nums}
+    .hours-list .closed{color:#ff625d}
+    .map{max-width:640px;margin:2rem auto 0;border:1px solid rgba(225,6,0,.25);border-radius:10px;background:radial-gradient(circle at top,rgba(225,6,0,.16),transparent 55%),var(--card);padding:2rem;text-align:center;display:block}
+    .map:hover{border-color:var(--red)}
+    .map .btn{margin-top:1rem}
+
+    .social{text-align:center;padding:55px 0}
+    .social-links{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+    .social-links a{min-width:180px;padding:.72rem 1.2rem;border:1px solid rgba(255,255,255,.12);border-radius:50px;background:var(--card);font-weight:700}
+    .social-links a:hover{border-color:var(--red);background:rgba(225,6,0,.1)}
+    footer{border-top:1px solid rgba(225,6,0,.18);background:#080808;padding:40px 0 20px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+    footer h4{font-family:Orbitron,sans-serif;font-size:.8rem;text-transform:uppercase;margin-bottom:.8rem}
+    footer p,footer a{font-size:.82rem;color:var(--muted)}
+    footer a{display:block;margin:.35rem 0}
+    .copyright{border-top:1px solid rgba(255,255,255,.07);margin-top:2rem;padding-top:1rem;display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+    .float{position:fixed;z-index:40;right:18px;bottom:18px;display:flex;flex-direction:column;gap:.7rem}
+    .float a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.4rem;box-shadow:0 4px 15px rgba(0,0,0,.4)}
+    .whatsapp{background:#25d366}.phone{background:var(--red)}
+    [dir=rtl] .float{right:auto;left:18px}
+
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:720px){
+      .container{width:min(100% - 28px,1100px)}.header,.header-inner{height:64px}.header{height:64px}
+      .brand-tag{display:none}.menu{display:block}.call{display:none}
+      nav{gap:.7rem}.nav-links{display:none;position:absolute;top:64px;left:0;width:100%;background:#0d0d0d;border-bottom:1px solid var(--red);padding:1.2rem 14px;flex-direction:column}
+      .nav-links.open{display:flex}.hero{padding-top:105px;min-height:92vh}.hero-mark{width:100px;height:100px}
+      .actions{flex-direction:column}.btn{width:100%}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.copyright{flex-direction:column;gap:.4rem}
+    }
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.float a{width:48px;height:48px}.float{right:12px;bottom:12px}[dir=rtl] .float{left:12px}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="SWIFT DRIVE Accueil">
+        <img class="logo-mark" src="assets/swift-drive-logo.jpeg" alt="Logo SWIFT DRIVE">
+        <span><span class="brand-name"><span>SWIFT</span> <span>DRIVE</span></span><span class="brand-tag" data-t="tagline">VOTRE TRAJET, RAPIDE & SÛR</span></span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav">
+          <li><a href="#accueil" data-t="navHome">Accueil</a></li>
+          <li><a href="#produits" data-t="navProducts">Produits</a></li>
+          <li><a href="#contact" data-t="navContact">Contact</a></li>
+        </ul>
+        <div class="lang" aria-label="Langue">
+          <button class="active" id="fr" type="button">FR</button>
+          <button id="ar" type="button">AR</button>
+        </div>
+        <a class="call" href="tel:+213562102754" data-t="call">Appeler</a>
+        <button class="menu" id="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container">
+        <div class="hero-content">
+          <img class="hero-mark" src="assets/swift-drive-logo.jpeg" alt="Logo SWIFT DRIVE">
+          <div class="badge" data-t="badge">Auto Parts · Tlemcen</div>
+          <h1><span data-t="hero1">Votre trajet,</span><br><span data-t="hero2">rapide & sûr</span></h1>
+          <p data-t="heroText">Huiles, filtres, batteries et équipements automobiles. Qualité & disponibilité à Tlemcen.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="tel:+213562102754" data-t="callUs">Appelez-nous</a>
+            <a class="btn btn-outline" href="https://maps.app.goo.gl/8cdjyLbEPy7ync9y8" target="_blank" rel="noopener" data-t="route">Itinéraire</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products" id="produits">
+      <div class="container">
+        <div class="section-head"><p class="kicker" data-t="productsKicker">Ce que nous proposons</p><h2 data-t="productsTitle">Nos produits</h2></div>
+        <div class="grid">
+          <article class="card"><div class="icon">🛢️</div><h3 data-t="p1">Huile moteur</h3><p data-t="p1d">Huiles minérales, semi-synthétiques et synthétiques.</p></article>
+          <article class="card"><div class="icon">🔧</div><h3 data-t="p2">Filtres à huile</h3><p data-t="p2d">Filtres de qualité pour toutes marques.</p></article>
+          <article class="card"><div class="icon">💨</div><h3 data-t="p3">Filtres à air</h3><p data-t="p3d">Pour un moteur qui respire mieux.</p></article>
+          <article class="card"><div class="icon">⛽</div><h3 data-t="p4">Filtres à gasoil</h3><p data-t="p4d">Protection du système d'injection diesel.</p></article>
+          <article class="card"><div class="icon">❄️</div><h3 data-t="p5">Filtres à clim</h3><p data-t="p5d">Un air propre dans l'habitacle.</p></article>
+          <article class="card"><div class="icon">🔋</div><h3 data-t="p6">Batteries</h3><p data-t="p6d">Batteries neuves, test et conseils.</p></article>
+          <article class="card"><div class="icon">💧</div><h3 data-t="p7">Refroidissement</h3><p data-t="p7d">Liquide de refroidissement et antigel.</p></article>
+          <article class="card"><div class="icon">🛠️</div><h3 data-t="p8">Équipement</h3><p data-t="p8d">Outils et équipements pour l'entretien.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-head"><p class="kicker" data-t="contactKicker">Restons en contact</p><h2 data-t="contactTitle">Contact</h2></div>
+        <div class="contact-grid">
+          <div class="contact-item"><span class="contact-icon">☎</span><div><h4 data-t="phoneLabel">Téléphone / WhatsApp</h4><a href="tel:+213562102754">0562 10 27 54</a></div></div>
+          <div class="contact-item"><span class="contact-icon">✉</span><div><h4 data-t="emailLabel">Email</h4><a href="mailto:swiftdrive13@gmail.com">swiftdrive13@gmail.com</a></div></div>
+          <div class="contact-item"><span class="contact-icon">●</span><div><h4 data-t="addressLabel">Adresse</h4><p data-t="address">Tlemcen 13000, Algérie · Plus Code VPJ3+PR8</p></div></div>
+        </div>
+        <div class="hours">
+          <h4 data-t="hoursLabel">Horaires</h4>
+          <div class="hours-list">
+            <span data-t="wednesday">Mercredi</span><span>09:00–17:00</span>
+            <span data-t="thursday">Jeudi</span><span>09:00–13:30</span>
+            <span data-t="friday">Vendredi</span><span class="closed" data-t="closed">Fermé</span>
+            <span data-t="saturday">Samedi</span><span>09:00–17:00</span>
+            <span data-t="sunday">Dimanche</span><span>09:00–17:00</span>
+            <span data-t="monday">Lundi</span><span>09:00–17:00</span>
+            <span data-t="tuesday">Mardi</span><span>09:00–17:00</span>
+          </div>
+        </div>
+        <a class="map" href="https://maps.app.goo.gl/8cdjyLbEPy7ync9y8" target="_blank" rel="noopener"><strong data-t="address">Tlemcen 13000, Algérie</strong><br><span class="btn btn-primary" data-t="openMaps">Ouvrir dans Google Maps →</span></a>
+      </div>
+    </section>
+
+    <section class="social">
+      <div class="container"><p class="kicker" data-t="socialKicker">Restez connectés</p><h2 data-t="socialTitle">Suivez-nous</h2>
+        <div class="social-links">
+          <a href="https://www.instagram.com/swiftdrive.13" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=61596884172558" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.tiktok.com/@swift.drive13" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="brand" href="#accueil"><img class="logo-mark" src="assets/swift-drive-logo.jpeg" alt="Logo SWIFT DRIVE"><span class="brand-name"><span>SWIFT</span> <span>DRIVE</span></span></a><p style="margin-top:.7rem" data-t="footerText">Huiles, filtres, batteries et équipements auto à Tlemcen.</p></div>
+        <div><h4 data-t="links">Liens</h4><a href="#produits" data-t="navProducts">Produits</a><a href="#contact" data-t="navContact">Contact</a></div>
+        <div><h4 data-t="contactTitle">Contact</h4><a href="tel:+213562102754">0562 10 27 54</a><a href="mailto:swiftdrive13@gmail.com">swiftdrive13@gmail.com</a></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> SWIFT DRIVE · <span data-t="rights">Tous droits réservés.</span></span><span data-t="tagline">Votre trajet, rapide & sûr</span></div>
+    </div>
+  </footer>
+
+  <div class="float">
+    <a class="whatsapp" href="https://wa.me/213562102754" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a>
+    <a class="phone" href="tel:+213562102754" aria-label="Appeler">☎</a>
+  </div>
+
+  <script>
+    const translations={
+      fr:{
+        tagline:"VOTRE TRAJET, RAPIDE & SÛR",navHome:"Accueil",navProducts:"Produits",navContact:"Contact",call:"Appeler",
+        badge:"Auto Parts · Tlemcen",hero1:"Votre trajet,",hero2:"rapide & sûr",heroText:"Huiles, filtres, batteries et équipements automobiles. Qualité & disponibilité à Tlemcen.",callUs:"Appelez-nous",route:"Itinéraire",
+        productsKicker:"Ce que nous proposons",productsTitle:"Nos produits",p1:"Huile moteur",p1d:"Huiles minérales, semi-synthétiques et synthétiques.",p2:"Filtres à huile",p2d:"Filtres de qualité pour toutes marques.",p3:"Filtres à air",p3d:"Pour un moteur qui respire mieux.",p4:"Filtres à gasoil",p4d:"Protection du système d'injection diesel.",p5:"Filtres à clim",p5d:"Un air propre dans l'habitacle.",p6:"Batteries",p6d:"Batteries neuves, test et conseils.",p7:"Refroidissement",p7d:"Liquide de refroidissement et antigel.",p8:"Équipement",p8d:"Outils et équipements pour l'entretien.",
+        contactKicker:"Restons en contact",contactTitle:"Contact",phoneLabel:"Téléphone / WhatsApp",emailLabel:"Email",addressLabel:"Adresse",address:"Tlemcen 13000, Algérie · Plus Code VPJ3+PR8",hoursLabel:"Horaires",wednesday:"Mercredi",thursday:"Jeudi",friday:"Vendredi",saturday:"Samedi",sunday:"Dimanche",monday:"Lundi",tuesday:"Mardi",closed:"Fermé",openMaps:"Ouvrir dans Google Maps →",
+        socialKicker:"Restez connectés",socialTitle:"Suivez-nous",footerText:"Huiles, filtres, batteries et équipements auto à Tlemcen.",links:"Liens",rights:"Tous droits réservés."
+      },
+      ar:{
+        tagline:"رحلتك، سريعة وآمنة",navHome:"الرئيسية",navProducts:"المنتجات",navContact:"اتصل بنا",call:"اتصل",
+        badge:"قطع غيار · تلمسان",hero1:"رحلتك،",hero2:"سريعة وآمنة",heroText:"زيوت، فلاتر، بطاريات ومعدات السيارات. جودة وتوفر في تلمسان.",callUs:"اتصل بنا",route:"الاتجاهات",
+        productsKicker:"ما نقدمه",productsTitle:"منتجاتنا",p1:"زيت المحرك",p1d:"زيوت معدنية وشبه اصطناعية واصطناعية.",p2:"فلاتر الزيت",p2d:"فلاتر عالية الجودة لجميع العلامات.",p3:"فلاتر الهواء",p3d:"لمحرك يتنفس بشكل أفضل.",p4:"فلاتر الديزل",p4d:"حماية نظام حقن الديزل.",p5:"فلاتر التكييف",p5d:"هواء نظيف داخل السيارة.",p6:"البطاريات",p6d:"بطاريات جديدة واختبار ونصائح.",p7:"التبريد",p7d:"سائل التبريد ومضاد التجمد.",p8:"المعدات",p8d:"أدوات ومعدات لصيانة السيارات.",
+        contactKicker:"ابقَ على تواصل",contactTitle:"اتصل بنا",phoneLabel:"الهاتف / واتساب",emailLabel:"البريد الإلكتروني",addressLabel:"العنوان",address:"تلمسان 13000، الجزائر · Plus Code VPJ3+PR8",hoursLabel:"ساعات العمل",wednesday:"الأربعاء",thursday:"الخميس",friday:"الجمعة",saturday:"السبت",sunday:"الأحد",monday:"الاثنين",tuesday:"الثلاثاء",closed:"مغلق",openMaps:"فتح في خرائط جوجل ←",
+        socialKicker:"ابقَ على اتصال",socialTitle:"تابعنا",footerText:"زيوت، فلاتر، بطاريات ومعدات السيارات في تلمسان.",links:"روابط",rights:"جميع الحقوق محفوظة."
+      }
+    };
+    function setLang(lang){
+      document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+      document.querySelectorAll("[data-t]").forEach(el=>{const key=el.dataset.t;if(translations[lang][key])el.textContent=translations[lang][key]});
+      document.getElementById("fr").classList.toggle("active",lang==="fr");document.getElementById("ar").classList.toggle("active",lang==="ar");
+      document.title=lang==="ar"?"SWIFT DRIVE | قطع غيار السيارات – تلمسان":"SWIFT DRIVE | Auto Parts – Tlemcen";
+      localStorage.setItem("swift-lang",lang);
+    }
+    document.getElementById("fr").onclick=()=>setLang("fr");document.getElementById("ar").onclick=()=>setLang("ar");
+    const saved=localStorage.getItem("swift-lang");if(saved==="ar")setLang("ar");
+    document.getElementById("year").textContent=new Date().getFullYear();
+    document.getElementById("menu").onclick=()=>document.getElementById("nav").classList.toggle("open");
+    document.querySelectorAll(".nav-links a").forEach(a=>a.onclick=()=>document.getElementById("nav").classList.remove("open"));
+  </script>
+</body>
+</html>
